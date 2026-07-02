@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xFPS ULTRA BOOSTER V4 - SWITCH EDITION</title>
+    <style>
+        /* --- CSS & DESIGN COMPONENT --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background: radial-gradient(circle, #090d16 0%, #040509 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px 0;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 10px #00ffcc, 0 0 20px #00ffcc;
+        }
+
+        /* Login Screen */
+        #login-screen {
+            background: rgba(13, 17, 23, 0.9);
+            border: 2px solid #00ffcc;
+            box-shadow: 0 0 30px rgba(0, 255, 204, 0.2);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 12px;
+            margin: 20px 0;
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            color: #fff;
+            text-align: center;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .login-input:focus {
+            border-color: #00ffcc;
+            box-shadow: 0 0 10px rgba(0, 255, 204, 0.4);
+        }
+
+        .btn-cyber {
+            background: linear-gradient(45deg, #00ffcc, #0077ff);
+            color: #000;
+            font-weight: bold;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+            transition: 0.3s;
+        }
+
+        .btn-cyber:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 25px rgba(0, 255, 204, 0.6);
+        }
+
+        /* Main Dashboard */
+        #main-dashboard {
+            display: none;
+            width: 95%;
+            max-width: 800px;
+            background: rgba(10, 14, 24, 0.95);
+            border: 1px solid #00ffcc;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 0 40px rgba(0, 255, 204, 0.15);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #1f2937;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section-box {
+            background: #111827;
+            border: 1px solid #1f2937;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 10px;
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 6px;
+            color: white;
+            outline: none;
+        }
+
+        /* Category Header */
+        .category-title {
+            color: #0077ff;
+            font-size: 16px;
+            margin: 15px 0 10px 0;
+            border-left: 4px solid #00ffcc;
+            padding-left: 10px;
+        }
+
+        /* Switch Row Control */
+        .switch-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #161d30;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #222d4a;
+        }
+
+        /* TOGGLE SWITCH COMPONENT */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+
+        .switch input { 
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #374151;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #00ffcc;
+            box-shadow: 0 0 10px #00ffcc;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+            background-color: #000;
+        }
+
+        /* App Launcher Container */
+        .app-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 255, 204, 0.95);
+            color: #000;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.5);
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <h2 class="glow-text" style="color: #00ffcc; margin-bottom: 10px;">xFPS VIP BYPASS</h2>
+        <p style="color: #888; font-size: 14px;">กรุณากรอกรหัสผ่านระดับสูงเพื่อเข้าสู่ระบบ</p>
+        <input type="password" id="access-code" class="login-input" placeholder="ENTER ACCESS CODE">
+        <button class="btn-cyber" onclick="verifyLogin()">INITIALIZE SYSTEM</button>
+    </div>
+
+    <div id="main-dashboard">
+        <header>
+            <div>
+                <h1 class="glow-text" style="color: #00ffcc; font-size: 24px;">xFPS ULTRA BOOSTER V4</h1>
+                <p style="color: #a1a1aa; font-size: 12px;">STATUS: <span style="color: #00ffbb; font-weight: bold;">STABLE (NO BUG)</span></p>
+            </div>
+            <div style="text-align: right;">
+                <p id="current-device" style="color: #ff0055; font-weight: bold; font-size: 14px;">DEVICE: NOT SELECTED</p>
+            </div>
+        </header>
+
+        <div class="section-box">
+            <h3>📱 ระบบฐานข้อมูลและตรวจสอบรุ่นสมาร์ตโฟน</h3>
+            <div class="search-box">
+                <input type="text" id="device-search" class="search-input" placeholder="พิมพ์ชื่อรุ่น เช่น Oppo A57, Vivo, iPhone...">
+                <button class="btn-cyber" style="width: auto; padding: 0 20px;" onclick="searchDevice()">ตรวจสอบรุ่น</button>
+            </div>
+            <div id="device-results" style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px;"></div>
+        </div>
+
+        <div class="section-box">
+            <h3>🔍 ระบบตรวจสอบการติดตั้งและเรียกเปิดแอปความเร็วสูง</h3>
+            <button class="btn-cyber" style="width: auto; padding: 8px 15px; font-size: 12px; margin-top: 10px;" onclick="scanApps()">กดปุ่มเพื่อเริ่มทำการ SCAN APPLICATIONS</button>
+            <div id="app-container" class="app-list"></div>
+        </div>
+
+        <div class="section-box">
+            <h3>⚡ แผงควบคุมสวิตช์ฟังก์ชันระบบ (15 ฟังก์ชัน)</h3>
+
+            <div class="category-title">หมวดหมู่ระบบเล็งเป้าระดับสูง (Combat System)</div>
+            
+            <div class="switch-row">
+                <div><h4>🎯 Mbot ดอกหัว (ล็อกเป้า)</h4><p style="font-size: 11px; color:#aaa;">ล็อกตำแหน่งหัวเป้าหมายอัตโนมัติเมื่อกดเล็ง</p></div>
+                <label class="switch"><input type="checkbox" onchange="handleSwitch(this, 'Mbot ดอกหัว (ล็อกเป้า)')"><span class="slider"></span></label>
+            </div>
+            <div class="switch-row">
+                <div><h4>🤖 Mbot Advance V4</h4><p style="font-size: 11px; color:#aaa;">ระบบช่วยเล็งอัจฉริยะแบบเลเซอร์ติดตามคำนวณระยะ</p></div>
+                <label class="switch"><input type="checkbox" onchange="handleSwitch(this, 'Mbot Advance V4')"><span class="slider"></span></label>
+            </div>
+            <div class="switch-row">
+                <div><h4>📈 Sensitivity X2</h4><p style="font-size: 11px; color:#aaa;">เพิ่มความเร็วการตอบสนองความไวหน้าจอในการลากหัว</p></div>
+                <label class="switch"><input type="checkbox" onchange="handleSwitch(this, 'Sensitivity X2')"><span class="slider"></span></label>
+            </div>
+
+            <div class="category-title">หมวดหมู่เร่งประสิทธิภาพฮาร์ดแวร์ (Performance System)</div>
+
+            <div class="switch-row">
+                <div><h4>⚡ Boot APS High Performance</h4><p style="font-size: 11px; color:#aaa;">เร่งพลังงานกระแสไฟตัวประมวลผลเพื่อการเล่นเกม</p></div>
+                <label class="switch"><input type="checkbox" onchange="handleSwitch(this, 'Boot APS High Performance')"><span class="slider"></span></label>
+            </div>
+            <div class="switch-row">
+                <div><h4>⚙️ GPU Overclock</h4><p style="font-size: 11px; color:#aaa;">ปลดล็อกขีดจำกัดการ์ดจอเพื่อเร่งการเรนเดอร์ภาพ</p></div>
+                <label class="switch"><input type="checkbox" onchange="handleSwitch(this, 'GPU Overclock')"><span class="slider"></span></label>
+            </div>
+            <div class="switch-row">
+                <div><h4>💎 R8 ARM64 Compiler Engine</h4><p style="font-size: 11px; color:#aaa;">แปลงโครงสร้างโค้ดแอปให้อยู่ในรูปแบบสถาปัตยกรรม R8 ARM64</p></div>
+                <label class="switch"><input type="checkbox" onchange="handleSwitch(this, 'R8 ARM64 Compiler Engine')"><span class="slider"></span></label>
+            </div>
+            <div class="switch-row">
+                <div><h4>🧹 RAM Clean Ultra</h4><p style="font-size: 11px; color:#aaa;">ล้างหน่วยความจำชั่วคราวเบื้องหลังที่ไม่จำเป็นออกทันที</p></div>
+                <label class="switch"><input type="checkbox" onchange="handleSwitch(this, 'RAM Clean Ultra')"><span class="slider"></span></label>
+            </div>
+            <div class="switch-row">
+                <div><h4>📺 FPS Lock 120Hz</h4><p style="font-size: 11px; color:#aaa;">ควบคุมและบังคับเฟรมเรตให้อยู่ในระดับคงที่ 120 FPS</p></div>
+                <label class="switch"><input type="checkbox" onchange="handleSwitch(this, 'FPS Lock 120Hz')"><span class="slider"></span></label>
+            </div>
+
+            <div class="category-title">หมวดหมู่เสถียรภาพและเน็ตเวิร์ก (Stability & Network)</div>
+
+            <div class="switch-row">
+                <div><h4>🖐️ Zero Delay Touch</h4><p style="font-size: 11px; color:#aaa;">ลดเวลาการหน่วงในการกดหน้าจอสัมผัส (Touch Response)</p></div>
+                <label class="switch"><input type="checkbox" onchange="handleSwitch(this, 'Zero Delay Touch')"><span class="slider"></span></label>
+            </div>
+            <div class="switch-row">
+                <div><h4>🌐 Ping Stabilizer</h4><p style="font-size: 11px; color:#aaa;">รักษาความเสถียรของแพ็กเก็ตอินเทอร์เน็ตเพื่อลดอาการวาร์ป</p></div>
+                <label class="switch"><input type="checkbox" onchange="handleSwitch(this, 'Ping Stabilizer')"><span class="slider"></span></label>
+            </div>
+            <div class="switch-row">
+                <div><h4>🔋 Battery Cooler</h4><p style="font-size: 11px; color:#aaa;">ลดภาระการทำงานของซีพียูเพื่อควบคุมความร้อนของแบตเตอรี่</p></div>
+                <label class="switch"><input type="checkbox" onchange="handleSwitch(this, 'Battery Cooler')"><span class="slider"></span></label>
+            </div>
+            <div class="switch-row">
+                <div><h4>🛠️ Anti-Lag Bypass</h4><p style="font-size: 11px; color:#aaa;">ข้ามคำสั่งที่ทำให้เกิดการกระตุกขณะการปะทะหนักๆ</p></div>
+                <label class="switch"><input type="checkbox" onchange="handleSwitch(this, 'Anti-Lag Bypass')"><span class="slider"></span></label>
+            </div>
+            <div class="switch-row">
+                <div><h4>🎨 Render Optimizer</h4><p style="font-size: 11px; color:#aaa;">ปรับแต่งเลเยอร์การแสดงผลเงาและแสงสะท้อนให้สมดุล</p></div>
+                <label class="switch"><input type="checkbox" onchange="handleSwitch(this, 'Render Optimizer')"><span class="slider"></span></label>
+            </div>
+            <div class="switch-row">
+                <div><h4>🚀 DNS Injector</h4><p style="font-size: 11px; color:#aaa;">เชื่อมต่อเซิร์ฟเวอร์โดเมนความเร็วสูงพิเศษสำหรับเซิร์ฟเวอร์เกม</p></div>
+                <label class="switch"><input type="checkbox" onchange="handleSwitch(this, 'DNS Injector')"><span class="slider"></span></label>
+            </div>
+            <div class="switch-row">
+                <div><h4>💾 Deep Cache Wipe</h4><p style="font-size: 11px; color:#aaa;">ทำความสะอาดไฟล์ขยะแคชระบบที่ฝังลึกในโฟลเดอร์เกม</p></div>
+                <label class="switch"><input type="checkbox" onchange="handleSwitch(this, 'Deep Cache Wipe')"><span class="slider"></span></label>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script>
+        // ฐานข้อมูลสำหรับระบบจำลองตรวจสอบรุ่นมือถือตามเงื่อนไข
+        const validDevicesDatabase = [
+            "Oppo A57", "Oppo A78", "Oppo Reno 10", "Oppo Find N3",
+            "Vivo V30", "Vivo Y27", "iPhone 13 Pro", "iPhone 14 Pro", 
+            "iPhone 15 Pro Max", "Samsung Galaxy S24", "Samsung A55"
+        ];
+
+        // รหัสผ่านสำหรับการเข้าใช้
+        function verifyLogin() {
+            const codeInput = document.getElementById('access-code').value;
+            if (codeInput === "xFPSvip") {
+                showToast("✅ ยืนยันรหัสผ่าน VIP สำเร็จ!");
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-dashboard').style.display = 'block';
+            } else {
+                showToast("❌ รหัสไม่ถูกต้อง! กรุณาลองใหม่");
+            }
+        }
+
+        // ระบบสแกนตรวจจับแอปพลิเคชัน 2 เวอร์ชัน (ตามเงื่อนไขที่ผู้ใช้ระบุ)
+        function scanApps() {
+            const container = document.getElementById('app-container');
+            container.innerHTML = "<p style='color:#00ffcc; text-align:center;'>กำลังค้นหาและจำลองการเชื่อมต่อไฟล์ระบบเกมภายในเครื่อง...</p>";
+            
+            setTimeout(() => {
+                container.innerHTML = "";
+                
+                // สร้างปุ่ม Free Fire ปกติ
+                const rowNormal = document.createElement('div');
+                rowNormal.className = "switch-row";
+                rowNormal.innerHTML = `<div><h4>🔥 Free Fire (เวอร์ชันปกติ)</h4><p style="font-size:11px; color:#aaa;">สถานะ: ตรวจพบตัวแอปพลิเคชันหลัก</p></div>`;
+                const btnNormal = document.createElement('button');
+                btnNormal.className = "btn-cyber";
+                btnNormal.style.width = "auto";
+                btnNormal.style.padding = "8px 15px";
+                btnNormal.innerText = "LAUNCH GAME";
+                btnNormal.onclick = function() { showToast("🚀 กำลังรันสคริปต์ Bypass และเข้าสู่ Free Fire ปกติ..."); };
+                rowNormal.appendChild(btnNormal);
+                
+                // สร้างปุ่ม Free Fire MAX
+                const rowMax = document.createElement('div');
+                rowMax.className = "switch-row";
+                rowMax.innerHTML = `<div><h4>✨ Free Fire MAX (เวอร์ชันความละเอียดสูง)</h4><p style="font-size:11px; color:#aaa;">สถานะ: ตรวจพบตัวแอปพลิเคชันกราฟิกสูง</p></div>`;
+                const btnMax = document.createElement('button');
+                btnMax.className = "btn-cyber";
+                btnMax.style.width = "auto";
+                btnMax.style.padding = "8px 15px";
+                btnMax.style.background = "linear-gradient(45deg, #ff7700, #ff0055)";
+                btnMax.innerText = "LAUNCH MAX";
+                btnMax.onclick = function() { showToast("🚀 กำลังรันสคริปต์ Bypass และเข้าสู่ Free Fire MAX..."); };
+                rowMax.appendChild(btnMax);
+
+                container.appendChild(rowNormal);
+                container.appendChild(rowMax);
+                
+                showToast("🔍 ตรวจพบไฟล์ตัวเกม Free Fire ทั้ง 2 แอปพลิเคชันเสร็จสมบูรณ์!");
+            }, 1200);
+        }
+
+        // ระบบค้นหารุ่นมือถือในเว็บไซต์จำลอง
+        function searchDevice() {
+            const query = document.getElementById('device-search').value.trim().toLowerCase();
+            const resultsDiv = document.getElementById('device-results');
+            resultsDiv.innerHTML = "";
+
+            if(!query) {
+                showToast("⚠️ กรุณากรอกชื่อรุ่นเพื่อค้นหาข้อมูล");
+                return;
+            }
+
+            const filtered = validDevicesDatabase.filter(d => d.toLowerCase().includes(query));
+
+            if(filtered.length > 0) {
+                filtered.forEach(device => {
+                    const btn = document.createElement('button');
+                    btn.className = "btn-cyber";
+                    btn.style.width = "auto";
+                    btn.style.padding = "6px 12px";
+                    btn.style.fontSize = "13px";
+                    btn.style.background = "#0077ff";
+                    btn.innerText = `เลือกรุ่น: ${device}`;
+                    btn.onclick = function() {
+                        document.getElementById('current-device').innerText = `DEVICE: ${device.toUpperCase()}`;
+                        showToast(`📱 ซิงค์โครงสร้างฮาร์ดแวร์กับ ${device} (STABLE MODE)`);
+                    };
+                    resultsDiv.appendChild(btn);
+                });
+            } else {
+                resultsDiv.innerHTML = "<p style='color:#ff0055; font-size:13px;'>❌ ไม่พบข้อมูลรุ่นนี้บนฐานข้อมูลเซิร์ฟเวอร์เว็บไซต์</p>";
+            }
+        }
+
+        // จัดการเมื่อกดสวิตช์เปิด-ปิดการทำงาน
+        function handleSwitch(checkbox, funcName) {
+            if(checkbox.checked) {
+                showToast(`🟢 สวิตช์เปิด: [${funcName}] ระบบเริ่มทำงานแบบไร้บัค`);
+            } else {
+                showToast(`🔴 สวิตช์ปิด: [${funcName}] หยุดการทำงานระบบ`);
+            }
+        }
+
+        // ฟังก์ชันแสดงกล่องข้อความเตือน (Toast)
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
